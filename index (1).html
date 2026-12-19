@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf4">
+    <meta name="description" content="لقمة — أكل طازة يوصل لباب بيتك بسرعة ومن غير ما تتنازل عن الطعم.">
+    <title>لقمة — الطعم اللي يوصلك</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23f26a35'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='24' fill='white'%3E%D9%84%3C/text%3E%3C/svg%3E">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #25231f;
+        --muted: #77736d;
+        --orange: #f26a35;
+        --orange-dark: #d95424;
+        --cream: #fffaf4;
+        --surface: #ffffff;
+        --line: #eee8df;
+        --green: #447a59;
+        --shadow: 0 22px 65px rgb(75 48 27 / 10%);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      img { display: block; max-width: 100%; }
+      .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+      .top-note {
+        padding: 8px 20px;
+        background: var(--green);
+        color: #fff;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .top-note span { color: #ffe4a8; }
+      .navbar {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 1px solid rgb(238 232 223 / 75%);
+        background: rgb(255 250 244 / 94%);
+        backdrop-filter: blur(14px);
+      }
+      .nav-inner {
+        position: relative;
+        display: flex;
+        min-height: 78px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; }
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--orange);
+        color: white;
+        font-size: 23px;
+        transform: rotate(-7deg);
+      }
+      .brand-mark span { transform: rotate(7deg); }
+      .brand em { color: var(--orange); font-style: normal; }
+      .nav-links { display: flex; align-items: center; gap: 32px; color: #59554f; font-size: 14px; font-weight: 700; }
+      .nav-links a { transition: color .2s ease; }
+      .nav-links a:hover { color: var(--orange-dark); }
+      .nav-actions { display: flex; align-items: center; gap: 13px; }
+      .phone-link { color: #5d5851; direction: ltr; font-size: 13px; font-weight: 700; }
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 23px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--orange);
+        box-shadow: 0 8px 20px rgb(242 106 53 / 20%);
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 800;
+        transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      }
+      .button:hover { background: var(--orange-dark); box-shadow: 0 11px 25px rgb(242 106 53 / 26%); transform: translateY(-2px); }
+      .button-light { border: 1px solid var(--line); background: white; box-shadow: none; color: var(--ink); }
+      .button-light:hover { background: #fff3e8; color: var(--orange-dark); }
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: white;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .menu-toggle svg { width: 22px; height: 22px; }
+      .menu-toggle .icon-close { display: none; }
+      .menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
+      .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+      .hero { position: relative; overflow: hidden; padding: 76px 0 88px; }
+      .hero::before {
+        position: absolute;
+        z-index: -1;
+        top: -90px;
+        left: -150px;
+        width: 430px;
+        height: 430px;
+        border-radius: 50%;
+        background: #f9e9d8;
+        content: "";
+        opacity: .63;
+      }
+      .hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 52px; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border: 1px solid #f4dfca;
+        border-radius: 999px;
+        background: #fff6ec;
+        color: #a65c31;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #70a06b; }
+      h1 { max-width: 560px; margin: 22px 0 15px; font-size: clamp(42px, 5.2vw, 66px); font-weight: 900; letter-spacing: -2px; line-height: 1.22; }
+      h1 strong { color: var(--orange); }
+      .hero-copy { max-width: 465px; margin: 0; color: var(--muted); font-size: 16px; line-height: 2; }
+      .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .hero-proof { display: flex; align-items: center; gap: 16px; margin-top: 30px; }
+      .avatar-stack { display: flex; direction: ltr; padding-left: 5px; }
+      .avatar-stack img {
+        width: 37px;
+        height: 37px;
+        margin-left: -8px;
+        border: 3px solid var(--cream);
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .avatar-stack .avatar {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        margin-left: -8px;
+        place-items: center;
+        border: 3px solid var(--cream);
+        border-radius: 50%;
+        background: #e8c5a5;
+        color: #684633;
+        font-size: 11px;
+        font-weight: 900;
+      }
+      .avatar-stack .avatar:nth-child(2) { background: #d7e4c9; color: #456343; }
+      .avatar-stack .avatar:nth-child(3) { background: #f0d4d7; color: #81494f; }
+      .proof-copy { color: var(--muted); font-size: 12px; line-height: 1.6; }
+      .proof-copy b { display: block; color: var(--ink); font-size: 13px; }
+      .hero-art { position: relative; min-height: 430px; }
+      .hero-photo-wrap {
+        position: absolute;
+        top: 17px;
+        right: 3%;
+        width: min(465px, 92%);
+        aspect-ratio: 1 / .94;
+        overflow: hidden;
+        border: 12px solid #fff;
+        border-radius: 49% 49% 45% 45%;
+        box-shadow: var(--shadow);
+        transform: rotate(3deg);
+      }
+      .hero-photo-wrap svg { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
+      .hero-sticker {
+        position: absolute;
+        z-index: 2;
+        top: 15px;
+        left: 3%;
+        display: grid;
+        width: 102px;
+        height: 102px;
+        place-content: center;
+        border: 5px solid white;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 8px 26px rgb(45 75 54 / 20%);
+        color: white;
+        text-align: center;
+        transform: rotate(-11deg);
+      }
+      .hero-sticker b { font-size: 23px; line-height: 1.15; }
+      .hero-sticker small { font-size: 11px; font-weight: 700; }
+      .delivery-card {
+        position: absolute;
+        z-index: 3;
+        right: 0;
+        bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px 17px;
+        border: 1px solid #f1e9df;
+        border-radius: 17px;
+        background: white;
+        box-shadow: 0 12px 35px rgb(75 48 27 / 12%);
+      }
+      .delivery-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #fff0e4; font-size: 21px; }
+      .delivery-card b { display: block; font-size: 13px; }
+      .delivery-card small { color: var(--muted); font-size: 11px; }
+      .rating-card {
+        position: absolute;
+        z-index: 2;
+        bottom: 70px;
+        left: 2%;
+        padding: 11px 15px;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 12px 35px rgb(75 48 27 / 12%);
+        direction: ltr;
+        text-align: left;
+      }
+      .rating-card b { display: block; font-size: 17px; }
+      .rating-card span { color: #edae31; font-size: 13px; letter-spacing: 2px; }
+      .rating-card small { display: block; color: var(--muted); font-size: 10px; }
+
+      .section { padding: 76px 0; }
+      .section-heading { max-width: 570px; margin: 0 auto 38px; text-align: center; }
+      .section-heading .eyebrow { margin-bottom: 12px; }
+      .section-heading h2 { margin: 0 0 9px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; letter-spacing: -.7px; line-height: 1.35; }
+      .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+      .features { background: white; }
+      .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+      .feature-card {
+        min-height: 210px;
+        padding: 24px 21px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: white;
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+      .feature-card:hover { box-shadow: 0 16px 35px rgb(75 48 27 / 8%); transform: translateY(-5px); }
+      .feature-icon { display: grid; width: 53px; height: 53px; place-items: center; border-radius: 16px; background: #fff0e4; font-size: 24px; }
+      .feature-card:nth-child(2) .feature-icon { background: #edf5e9; }
+      .feature-card:nth-child(3) .feature-icon { background: #fff4d9; }
+      .feature-card:nth-child(4) .feature-icon { background: #f0edff; }
+      .feature-card h3 { margin: 15px 0 5px; font-size: 16px; font-weight: 800; }
+      .feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+
+      .favorites { background: #fffaf4; }
+      .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .food-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: white; }
+      .food-card > svg { width: 100%; height: 190px; object-fit: cover; }
+      .food-info { padding: 16px 18px 18px; }
+      .food-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .food-title h3 { margin: 0; font-size: 16px; font-weight: 800; }
+      .food-title span { color: #bd6b34; font-size: 12px; font-weight: 800; }
+      .food-info p { margin: 7px 0 13px; color: var(--muted); font-size: 12px; }
+      .food-bottom { display: flex; align-items: center; justify-content: space-between; }
+      .food-bottom b { font-size: 15px; }
+      .food-bottom small { color: var(--muted); font-size: 11px; }
+      .food-bottom .add { display: grid; width: 35px; height: 35px; place-items: center; border: 0; border-radius: 11px; background: #fff0e4; color: var(--orange-dark); cursor: pointer; font-size: 20px; }
+      .menu-cta { margin-top: 30px; text-align: center; }
+
+      .testimonials { background: white; }
+      .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .review-card { padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: #fffdfa; }
+      .review-stars { color: #edae31; font-size: 14px; letter-spacing: 2px; }
+      .review-card blockquote { margin: 11px 0 20px; color: #58544e; font-size: 13px; line-height: 2; }
+      .review-person { display: flex; align-items: center; gap: 10px; }
+      .review-person .avatar { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: #f0d4d7; color: #81494f; font-size: 12px; font-weight: 900; }
+      .review-card:nth-child(2) .review-person .avatar { background: #d7e4c9; color: #456343; }
+      .review-card:nth-child(3) .review-person .avatar { background: #e8c5a5; color: #684633; }
+      .review-person b { display: block; font-size: 12px; }
+      .review-person small { color: var(--muted); font-size: 10px; }
+
+      .app-banner { padding: 35px 0 70px; background: white; }
+      .banner-inner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        overflow: hidden;
+        padding: 34px 42px;
+        border-radius: 25px;
+        background: #293d31;
+        color: white;
+      }
+      .banner-inner::after { position: absolute; top: -100px; left: 35%; width: 300px; height: 300px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; box-shadow: 0 0 0 40px rgb(255 255 255 / 4%), 0 0 0 80px rgb(255 255 255 / 3%); content: ""; }
+      .banner-copy { position: relative; z-index: 1; }
+      .banner-copy h2 { margin: 0 0 6px; font-size: 25px; font-weight: 900; }
+      .banner-copy p { margin: 0; color: #d2ded5; font-size: 13px; }
+      .banner-inner .button { position: relative; z-index: 1; flex-shrink: 0; }
+
+      footer { padding: 45px 0 18px; background: #201f1b; color: #f8f4ed; }
+      .footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 34px; }
+      .footer-about p { max-width: 280px; margin: 13px 0 17px; color: #aaa69e; font-size: 12px; line-height: 2; }
+      .footer-title { margin: 3px 0 14px; font-size: 13px; font-weight: 800; }
+      .footer-links { display: grid; gap: 9px; color: #aaa69e; font-size: 12px; }
+      .footer-links a:hover { color: white; }
+      .socials { display: flex; gap: 9px; }
+      .socials a { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #494741; border-radius: 11px; color: white; font-size: 11px; font-weight: 800; }
+      .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 16px; border-top: 1px solid #3a3934; color: #96928a; font-size: 11px; }
+      .footer-bottom a { color: #d6d1c8; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+      @media (max-width: 960px) {
+        .phone-link { display: none; }
+        .nav-links { gap: 21px; }
+        .hero-grid { gap: 20px; }
+        .hero-art { min-height: 380px; }
+        .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 720px) {
+        .container { width: min(100% - 36px, 560px); }
+        .top-note { font-size: 11px; }
+        .nav-inner { min-height: 68px; gap: 12px; }
+        .brand { font-size: 21px; }
+        .brand-mark { width: 38px; height: 38px; }
+        .nav-actions { margin-inline-start: auto; }
+        .nav-actions .button { min-height: 42px; padding-inline: 15px; font-size: 12px; }
+        .menu-toggle { display: inline-flex; order: 2; }
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 8px 16px 15px;
+          border: 1px solid var(--line);
+          border-top: 0;
+          border-radius: 0 0 17px 17px;
+          background: var(--cream);
+          box-shadow: 0 16px 25px rgb(75 48 27 / 8%);
+        }
+        .nav-links.is-open { display: flex; flex-direction: column; }
+        .nav-links a { padding: 11px 3px; border-bottom: 1px solid var(--line); }
+        .nav-links a:last-child { border-bottom: 0; }
+        .hero { padding: 50px 0 56px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+        .hero-copy { font-size: 14px; }
+        .hero-art { width: min(100%, 470px); min-height: 355px; margin-inline: auto; }
+        .hero-photo-wrap { right: 6%; width: 84%; }
+        .hero-sticker { left: 0; width: 88px; height: 88px; }
+        .hero-sticker b { font-size: 19px; }
+        .delivery-card { right: 0; bottom: 2px; }
+        .rating-card { bottom: 47px; left: 0; }
+        .section { padding: 58px 0; }
+        .section-heading { margin-bottom: 27px; }
+        .section-heading p { font-size: 13px; }
+        .food-grid, .review-grid { grid-template-columns: 1fr; }
+        .food-card { display: grid; grid-template-columns: 38% 1fr; }
+        .food-card > svg { height: 100%; min-height: 166px; }
+        .food-info { padding: 13px; }
+        .food-title h3 { font-size: 14px; }
+        .food-info p { font-size: 11px; }
+        .banner-inner { align-items: flex-start; flex-direction: column; padding: 27px 24px; }
+        .banner-copy h2 { font-size: 21px; }
+        .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      }
+      @media (max-width: 420px) {
+        .container { width: calc(100% - 30px); }
+        .nav-actions .button { min-height: 39px; padding-inline: 11px; }
+        .brand { gap: 7px; font-size: 19px; }
+        .hero h1 { font-size: 43px; letter-spacing: -1.5px; }
+        .hero-art { min-height: 300px; }
+        .hero-photo-wrap { border-width: 8px; }
+        .delivery-card { padding: 9px 11px; }
+        .delivery-icon { width: 36px; height: 36px; }
+        .feature-grid { gap: 11px; }
+        .feature-card { min-height: 190px; padding: 18px 14px; }
+        .food-card { grid-template-columns: 34% 1fr; }
+        .food-card > svg { min-height: 175px; }
+        .footer-main { gap: 24px 14px; }
+        .footer-bottom { align-items: flex-start; flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-note">التوصيل علينا لأول طلب! <span>استخدم كود: LAQMA10</span></div>
+    <header class="navbar">
+      <nav class="container nav-inner" aria-label="التنقل الرئيسي">
+        <a class="brand" href="#home" aria-label="لقمة - الرئيسية">
+          <span class="brand-mark" aria-hidden="true"><span>ل</span></span>
+          <span>لَـ<em>قمة</em></span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="#home">الرئيسية</a>
+          <a href="#features">ليه لقمة؟</a>
+          <a href="#menu">منيو لقمة</a>
+          <a href="#reviews">آراء الناس</a>
+        </div>
+        <div class="nav-actions">
+          <a class="phone-link" href="tel:+201234567890">+20 123 456 7890</a>
+          <a class="button" href="#menu">اطلب الآن <span aria-hidden="true">←</span></a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow"><i aria-hidden="true"></i> طازة، سخنة، وعلى بابك</span>
+            <h1>الجوع ملوش<br>غير <strong>لقمة!</strong></h1>
+            <p class="hero-copy">أكلك اللي بتحبه من أحلى مطاعم مدينتك، يوصل لحد عندك بسرعة وبأحسن طعم. اختار وجبتك وسيب الباقي علينا.</p>
+            <div class="hero-buttons">
+              <a class="button" href="#menu">اطلب وجبتك <span aria-hidden="true">←</span></a>
+              <a class="button button-light" href="#features"><span aria-hidden="true">▶</span> اكتشف لقمة</a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar">ن</span><span class="avatar">ع</span><span class="avatar">س</span>
+              </div>
+              <div class="proof-copy"><b>أكتر من ١٢ ألف عميل مبسوط</b>ناس كتير اختارت لقمة كل يوم</div>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="وجبة برجر طازجة">
+            <div class="hero-photo-wrap">
+              <svg viewBox="0 0 600 560" role="img" aria-label="برجر طازج مع البطاطس" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="hero-bg" x2="0" y2="1"><stop stop-color="#f8d9ae"/><stop offset="1" stop-color="#f4ba7f"/></linearGradient><linearGradient id="bun" x2="0" y2="1"><stop stop-color="#f7bd65"/><stop offset="1" stop-color="#d98635"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="13"/></filter></defs>
+                <rect width="600" height="560" fill="url(#hero-bg)"/>
+                <circle cx="87" cy="90" r="95" fill="#fff1d9" opacity=".48"/><circle cx="530" cy="458" r="130" fill="#e99149" opacity=".22"/>
+                <ellipse cx="311" cy="431" rx="211" ry="39" fill="#8d4a20" opacity=".26" filter="url(#shadow)"/>
+                <g transform="rotate(-5 310 300)">
+                  <path d="M75 354h93l-11 110q-2 17-18 17h-36q-17 0-19-17z" fill="#f3f0e5"/><path d="M84 372h76l-7 75q-2 13-13 13h-37q-11 0-12-13z" fill="#e9a43c"/>
+                  <path d="M96 354l5-44 19 39 15-55 19 60 8-38 17 42z" fill="#f1bf54"/>
+                  <path d="M252 352c-4-55 6-84 25-100 22-18 49-20 85-18 39 2 70 11 86 31 13 17 17 46 14 87z" fill="url(#bun)"/>
+                  <ellipse cx="358" cy="335" rx="109" ry="18" fill="#e9a64e"/>
+                  <path d="M249 344q27 13 49-2t40 1q26 16 48-1t46 5l-4 18q-29 11-49-2t-42 2q-23 13-47-1t-37 1z" fill="#6c9e45"/>
+                  <path d="M255 358h204q-5 38-21 50-42 23-169 0-15-9-14-50z" fill="#683d29"/>
+                  <path d="M259 390q22-12 44 2t43 0q25-13 48 1t55-4l-10 21q-32 15-53 2t-43 1q-25 12-51-1t-40 1z" fill="#f5c449"/>
+                  <path d="M256 416q28-16 51-1t47-1q22-17 48 1t50-2q-8 39-35 52-55 27-133 4-24-11-28-53z" fill="url(#bun)"/>
+                  <g fill="#fff1c8"><ellipse cx="304" cy="276" rx="4" ry="2" transform="rotate(-30 304 276)"/><ellipse cx="334" cy="263" rx="4" ry="2"/><ellipse cx="366" cy="267" rx="4" ry="2" transform="rotate(22 366 267)"/><ellipse cx="397" cy="281" rx="4" ry="2" transform="rotate(-16 397 281)"/><ellipse cx="424" cy="304" rx="4" ry="2" transform="rotate(28 424 304)"/></g>
+                  <path d="M213 342h293" stroke="#fff9ee" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hero-sticker"><b>طازة</b><small>على طول</small></div>
+            <div class="rating-card"><b>4.9 / 5</b><span aria-label="خمسة نجوم">★★★★★</span><small>من تقييمات عملائنا</small></div>
+            <div class="delivery-card"><span class="delivery-icon" aria-hidden="true">🛵</span><span><b>يوصلك في ٣٠ دقيقة</b><small>سريع وطازة لحد بابك</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">ليه الناس بتحبنا؟</span>
+            <h2>مش مجرد أكل.. دي <span style="color:var(--orange)">لقمة حلوة</span></h2>
+            <p>من أول ما تطلب لحد أول قضمة، بنهتم بكل تفصيلة عشان يومك يبقى ألذ.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">⚡</span><h3>توصيل على السريع</h3><p>مندوبين قريبين منك يوصلوا طلبك سخن وفي أسرع وقت.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">🥬</span><h3>طازة كل مرة</h3><p>مكونات منتقاة بعناية وأكل بيتحضر مخصوص على طلبك.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">💳</span><h3>ادفع براحتك</h3><p>كاش أو كارت، ادفع بالطريقة اللي تناسبك بكل أمان.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">💛</span><h3>طعم على مزاجك</h3><p>اختيارات كتير من مطاعم بتحبها، وكلها في مكان واحد.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section favorites" id="menu">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">الأكثر طلباً</span>
+            <h2>اختار <span style="color:var(--orange)">لقمتك</span> المفضلة</h2>
+            <p>أطباقنا اللي بتخلي اليوم أحلى، متحضرة بحب ومستنياك.</p>
+          </div>
+          <div class="food-grid">
+            <article class="food-card">
+              <svg viewBox="0 0 420 250" role="img" aria-label="برجر كلاسيك بالجبنة" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="burgerbg" x2="0" y2="1"><stop stop-color="#f8dfbf"/><stop offset="1" stop-color="#efbd8b"/></linearGradient></defs><rect width="420" height="250" fill="url(#burgerbg)"/><circle cx="350" cy="35" r="80" fill="#fff0d9" opacity=".5"/><ellipse cx="210" cy="207" rx="136" ry="15" fill="#895438" opacity=".2"/><path d="M83 146c0-54 47-91 127-91s127 37 127 91z" fill="#d88e45"/><ellipse cx="210" cy="145" rx="127" ry="23" fill="#f2bc6d"/><path d="M87 155q28 11 53 0t49 2q23 10 47-1t49 1q26 11 48-2l-3 15q-24 13-48 1t-46 0q-25 12-49 0t-51 1q-27 12-48 0z" fill="#57904b"/><path d="M91 169h238q-5 30-22 39H111q-17-10-20-39z" fill="#613824"/><path d="M94 181q27-10 51 3t48 0q23-13 47 0t49 0q28-11 46 0l-8 17q-23 10-46-1t-46 1q-24 11-48 0t-49 1q-26 10-45-2z" fill="#f6c443"/><path d="M105 201h211q-12 27-40 31H145q-27-5-40-31z" fill="#db9147"/><g fill="#fff0c8"><ellipse cx="153" cy="91" rx="4" ry="2"/><ellipse cx="187" cy="72" rx="4" ry="2"/><ellipse cx="221" cy="83" rx="4" ry="2"/><ellipse cx="253" cy="70" rx="4" ry="2"/><ellipse cx="282" cy="96" rx="4" ry="2"/></g></svg>
+              <div class="food-info"><div class="food-title"><h3>برجر لقمة كلاسيك</h3><span>★ 4.9</span></div><p>لحم مشوي، جبنة شيدر وصوص لقمة الخاص.</p><div class="food-bottom"><span><b>١٨٥ ج.م</b> <small>• ٢٥ دقيقة</small></span><button class="add" type="button" aria-label="أضف برجر لقمة كلاسيك إلى الطلب">+</button></div></div>
+            </article>
+            <article class="food-card">
+              <svg viewBox="0 0 420 250" role="img" aria-label="بيتزا طازجة بالجبنة" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pizzabg" x2="0" y2="1"><stop stop-color="#f4ddd0"/><stop offset="1" stop-color="#eab6a0"/></linearGradient></defs><rect width="420" height="250" fill="url(#pizzabg)"/><circle cx="210" cy="126" r="105" fill="#d59855"/><circle cx="210" cy="121" r="91" fill="#f2cf7d"/><circle cx="210" cy="117" r="78" fill="#d95235"/><path d="M150 61q29-13 58 2t55-3q24-11 44 2l-7 24q-25-14-48 0t-47-2q-29-12-55 1z" fill="#f5e1a3"/><g fill="#fff0ba"><circle cx="177" cy="92" r="14"/><circle cx="227" cy="78" r="13"/><circle cx="257" cy="121" r="15"/><circle cx="198" cy="145" r="14"/><circle cx="151" cy="126" r="12"/><circle cx="237" cy="163" r="13"/></g><g fill="#4d7d45"><ellipse cx="188" cy="110" rx="5" ry="10" transform="rotate(30 188 110)"/><ellipse cx="231" cy="127" rx="5" ry="10" transform="rotate(-25 231 127)"/><ellipse cx="171" cy="153" rx="5" ry="10" transform="rotate(35 171 153)"/><ellipse cx="265" cy="90" rx="5" ry="10" transform="rotate(-20 265 90)"/></g></svg>
+              <div class="food-info"><div class="food-title"><h3>بيتزا مارجريتا</h3><span>★ 4.8</span></div><p>عجينة طازة، موتزاريلا وصوص طماطم بيتي.</p><div class="food-bottom"><span><b>٢٢٠ ج.م</b> <small>• ٣٠ دقيقة</small></span><button class="add" type="button" aria-label="أضف بيتزا مارجريتا إلى الطلب">+</button></div></div>
+            </article>
+            <article class="food-card">
+              <svg viewBox="0 0 420 250" role="img" aria-label="وجبة مشويات مشكلة" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grillbg" x2="0" y2="1"><stop stop-color="#dbe4c8"/><stop offset="1" stop-color="#b4c39d"/></linearGradient></defs><rect width="420" height="250" fill="url(#grillbg)"/><ellipse cx="210" cy="131" rx="153" ry="94" fill="#fffaf0"/><ellipse cx="210" cy="131" rx="136" ry="78" fill="#7d985c"/><g stroke="#c8874e" stroke-width="13" stroke-linecap="round"><path d="m129 84 54 44m-58 7 57 42m49-89-50 47m104-40-51 41m64 13-59 35"/></g><g fill="#e8a65f"><circle cx="126" cy="84" r="12"/><circle cx="183" cy="128" r="12"/><circle cx="246" cy="88" r="12"/><circle cx="294" cy="94" r="12"/><circle cx="236" cy="176" r="12"/></g><g fill="#ee7647"><path d="M100 121q26-18 45 4t-4 31q-27 9-41-8z"/><path d="M267 130q19-22 42-7t9 36q-27 14-47-3z"/></g><g fill="#f5d477"><circle cx="160" cy="84" r="8"/><circle cx="272" cy="170" r="9"/><circle cx="114" cy="165" r="9"/><circle cx="207" cy="95" r="7"/></g></svg>
+              <div class="food-info"><div class="food-title"><h3>ميكس جريل</h3><span>★ 4.9</span></div><p>تشكيلة مشويات متبلة مع عيش وسلطة طازة.</p><div class="food-bottom"><span><b>٢٦٠ ج.م</b> <small>• ٣٥ دقيقة</small></span><button class="add" type="button" aria-label="أضف ميكس جريل إلى الطلب">+</button></div></div>
+            </article>
+          </div>
+          <div class="menu-cta"><a class="button" href="tel:+201234567890">اطلب دلوقتي <span aria-hidden="true">←</span></a></div>
+        </div>
+      </section>
+
+      <section class="section testimonials" id="reviews">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">كلام من القلب</span>
+            <h2>لقمة حلوة.. وشهادة <span style="color:var(--orange)">أحلى</span></h2>
+            <p>أحلى تقييم عندنا هو إنك ترجع تطلب تاني.</p>
+          </div>
+          <div class="review-grid">
+            <article class="review-card"><div class="review-stars" aria-label="خمسة من خمسة">★★★★★</div><blockquote>«الطلب وصل أسرع من المتوقع والأكل كان سخن وطعمه حكاية. بقيت أطلب منهم كل أسبوع!»</blockquote><div class="review-person"><span class="avatar" aria-hidden="true">ن</span><span><b>نورهان أحمد</b><small>عميلة من القاهرة</small></span></div></article>
+            <article class="review-card"><div class="review-stars" aria-label="خمسة من خمسة">★★★★★</div><blockquote>«التطبيق سهل جداً والاختيارات كتير. خدمة العملاء ذوق، والبرجر ده بقى المفضل عندي.»</blockquote><div class="review-person"><span class="avatar" aria-hidden="true">ع</span><span><b>عمر مصطفى</b><small>عميل من الجيزة</small></span></div></article>
+            <article class="review-card"><div class="review-stars" aria-label="خمسة من خمسة">★★★★★</div><blockquote>«أخيراً لقيت مكان يوصل أكل بيتي وطازة في وقت قليل. لقمة فعلاً وفرت عليا وقت ومجهود.»</blockquote><div class="review-person"><span class="avatar" aria-hidden="true">س</span><span><b>سارة خالد</b><small>عميلة من الإسكندرية</small></span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-banner" aria-label="ابدأ طلبك">
+        <div class="container banner-inner">
+          <div class="banner-copy"><h2>جعان؟ لقمتك مستنياك!</h2><p>اطلب دلوقتي وخلي الأكل الحلو يوصلك لحد عندك.</p></div>
+          <a class="button" href="#menu">يلا نطلب <span aria-hidden="true">←</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-about">
+            <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><span>ل</span></span><span>لَـ<em>قمة</em></span></a>
+            <p>أكلك المفضل من مطاعم مدينتك، على باب بيتك. لقمة حلوة تفرق في يومك.</p>
+            <div class="socials" aria-label="تابعنا على"><a href="https://www.facebook.com/" aria-label="فيسبوك">f</a><a href="https://www.instagram.com/" aria-label="إنستغرام">ig</a><a href="https://www.tiktok.com/" aria-label="تيك توك">tk</a></div>
+          </div>
+          <div><h3 class="footer-title">روابط سريعة</h3><div class="footer-links"><a href="#home">الرئيسية</a><a href="#features">ليه لقمة؟</a><a href="#menu">منيو لقمة</a><a href="#reviews">آراء الناس</a></div></div>
+          <div><h3 class="footer-title">محتاج مساعدة؟</h3><div class="footer-links"><a href="tel:+201234567890">كلمنا: ١٢٣ ٤٥٦ ٧٨٩٠</a><a href="mailto:hello@laqma.example">hello@laqma.example</a><a href="#footer">الأسئلة الشائعة</a></div></div>
+          <div><h3 class="footer-title">مواعيدنا</h3><div class="footer-links"><span>كل يوم</span><span>من ١٠ صباحاً لـ ٢ بعد نص الليل</span><span>القاهرة، مصر</span></div></div>
+        </div>
+        <div class="footer-bottom" id="footer"><span>© ٢٠٢٦ لقمة. كل الحقوق محفوظة.</span><span><a href="#footer">سياسة الخصوصية</a>　·　<a href="#footer">الشروط والأحكام</a></span></div>
+      </div>
+    </footer>
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector("#nav-links");
+
+      function closeMenu() {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "فتح قائمة التنقل");
+        navLinks.classList.remove("is-open");
+      }
+
+      menuButton.addEventListener("click", () => {
+        const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isExpanded));
+        menuButton.setAttribute("aria-label", isExpanded ? "فتح قائمة التنقل" : "إغلاق قائمة التنقل");
+        navLinks.classList.toggle("is-open", !isExpanded);
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+    </script>
+  </body>
+</html>
